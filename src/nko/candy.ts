@@ -12,9 +12,19 @@ export class Candy {
   }
 }
 
+async function readCsvRaw(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw `HTTP error: ${response.status}`;
+  }
+  return await response.text();
+}
+
 export async function loadCandies(): Promise<Candy[]> {
-  let f = await readFile("./cands.csv");
-  const records = f.toString().split(/\r?\n/).slice(1);
+  let raw = await readCsvRaw(
+    "https://raw.githubusercontent.com/cet-t/nko-bot/refs/heads/main/cands.csv",
+  );
+  const records = raw.split(/\r?\n/).slice(1);
 
   const out: Candy[] = [];
 
