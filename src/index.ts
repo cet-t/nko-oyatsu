@@ -21,12 +21,9 @@ app.get("/nko", async (c) => {
   const results = Array.from(res, ([w, c]) => {
     return `${w}: ${c}`;
   });
-  console.log(res.entries().toArray().length);
+  console.log(res.size);
 
   return c.text(`${s}\n${results.join("\n")}`);
 });
 
-export default {
-  port: Number(process.env.PORT) || 3002,
-  fetch: app.fetch,
-};
+export default app;

@@ -1,5 +1,3 @@
-import { readFile } from "node:fs/promises";
-
 export const POOL = ["お", "ち", "ん", "こ", "ま", "う"];
 
 export class Candy {

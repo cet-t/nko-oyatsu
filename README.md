@@ -1,11 +1,19 @@
 To install dependencies:
+
 ```sh
 bun install
 ```
 
-To run:
+To run locally (Wrangler):
+
 ```sh
 bun run dev
 ```
 
-open http://localhost:3000
+open http://localhost:8787
+
+To deploy to Cloudflare Workers:
+
+```sh
+bun run deploy
+```
